@@ -17,6 +17,10 @@ APOLOGY = (
 
 
 def main() -> None:
+    # The entry must stay one line and under 200 characters; fail loudly
+    # instead of silently writing an apology that breaks the rules.
+    assert "\n" not in APOLOGY, "apology must be a single line"
+    assert len(APOLOGY) < 200, "apology must be under 200 characters"
     if Path("/output").is_dir():
         out_dir = Path("/output")
     else:
